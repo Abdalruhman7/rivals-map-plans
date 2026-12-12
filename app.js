@@ -47,7 +47,7 @@ function loadMap(map, layer = 0) {
   st.map = map; st.layer = layer; st.sel = null; st.draft = null;
   const img = new Image();
   img.onload = () => {
-    st.img = img;
+    st.img = img; st.mips = buildMips(img);
     let saved = [];
     try { saved = JSON.parse(localStorage.getItem(key()) || '[]'); } catch { saved = []; }
     st.objs = map.id === 'custom' ? [] : saved;
@@ -65,6 +65,19 @@ function loadMap(map, layer = 0) {
     seg.append(b);
   });
   localStorage.setItem('mapplans:last', JSON.stringify([map.id, layer]));
+}
+
+// Halved copies of the map: one big downscale in drawImage looks grainy, small steps stay sharp.
+function buildMips(img) {
+  const levels = [img];
+  let src = img, w = img.width, h = img.height;
+  while (w > 500) {
+    w = Math.round(w / 2); h = Math.round(h / 2);
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(src, 0, 0, w, h);
+    levels.push(c); src = c;
+  }
+  return levels;
 }
 
 // ---------- view ----------
@@ -158,11 +171,20 @@ function bounds(o) {
 function render() {
   const dpr = devicePixelRatio || 1, v = st.view;
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  ctx.fillStyle = '#000'; ctx.fillRect(0, 0, cv.width, cv.height);
+  ctx.fillStyle = '#080b11'; ctx.fillRect(0, 0, cv.width, cv.height);
+  // faint grid that moves with the map
+  const g = 40 * dpr;
+  ctx.strokeStyle = 'rgba(148,163,184,.06)'; ctx.lineWidth = 1; ctx.beginPath();
+  for (let x = ((v.ox * dpr) % g + g) % g; x < cv.width; x += g) { ctx.moveTo(x, 0); ctx.lineTo(x, cv.height); }
+  for (let y = ((v.oy * dpr) % g + g) % g; y < cv.height; y += g) { ctx.moveTo(0, y); ctx.lineTo(cv.width, y); }
+  ctx.stroke();
   if (!st.img) return;
   ctx.setTransform(dpr * v.z, 0, 0, dpr * v.z, dpr * v.ox, dpr * v.oy);
   ctx.imageSmoothingQuality = 'high';
-  ctx.drawImage(st.img, 0, 0);
+  const need = st.img.width * v.z * dpr;
+  let lv = st.mips[0];
+  for (const l of st.mips) if (l.width >= need) lv = l;   // smallest copy still at least screen size
+  ctx.drawImage(lv, 0, 0, st.img.width, st.img.height);
   for (const o of st.objs) if (visible(o)) drawObj(ctx, o);
   if (st.draft) drawObj(ctx, st.draft);
   const s = selObj();
@@ -347,7 +369,7 @@ function delSel() { if (!st.sel) return; st.objs = st.objs.filter(o => o.id !== 
 
 function exportPng() {
   const c = document.createElement('canvas'); c.width = st.img.width; c.height = st.img.height;
-  const x = c.getContext('2d'); x.drawImage(st.img, 0, 0);
+  const x = c.getContext('2d'); x.fillStyle = '#080b11'; x.fillRect(0, 0, c.width, c.height); x.drawImage(st.img, 0, 0);
   for (const o of st.objs) if (visible(o)) drawObj(x, o);
   const step = st.stepView ? `-step${st.stepView}` : '';
   c.toBlob(b => download(b, `${st.map.id}-${st.map.layers[st.layer].name.replace(/ /g, '')}${step}.png`), 'image/png');
