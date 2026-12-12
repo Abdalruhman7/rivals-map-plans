@@ -36,12 +36,6 @@ window.HEROES = [
   "img": "assets/heroes/blade.png"
  },
  {
-  "id": "bruce-banner",
-  "name": "Bruce Banner",
-  "role": "Vanguard",
-  "img": "assets/heroes/bruce-banner.png"
- },
- {
   "id": "captain-america",
   "name": "Captain America",
   "role": "Vanguard",
@@ -130,6 +124,12 @@ window.HEROES = [
   "name": "Hela",
   "role": "Duelist",
   "img": "assets/heroes/hela.png"
+ },
+ {
+  "id": "hulk",
+  "name": "Hulk",
+  "role": "Vanguard",
+  "img": "assets/heroes/hulk.png"
  },
  {
   "id": "human-torch",

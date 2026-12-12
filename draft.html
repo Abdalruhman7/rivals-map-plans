@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rivals Game Plan</title>
+<link rel="stylesheet" href="draft.css?v=2">
+</head>
+<body>
+<header class="top">
+  <nav class="nav"><a href="index.html">Map plans</a><a href="draft.html" class="on" aria-current="page">Game plan</a></nav>
+</header>
+
+<section class="card">
+  <h1>Next game plan</h1>
+  <div class="row">
+    <button class="btn" data-add="protect"><i class="dot protect"></i>Add protect</button>
+    <button class="btn" data-add="ban"><i class="dot ban"></i>Add ban</button>
+    <button class="btn" data-add="pick"><i class="dot pick"></i>Add pick</button>
+    <button class="btn" id="addNote">Add note</button>
+    <button class="btn" id="undo">Undo</button>
+    <button class="btn" id="redo">Redo</button>
+    <span class="grow"></span>
+    <button class="btn danger" id="clearAll">Clear board</button>
+  </div>
+  <div class="row">
+    <div class="seg" id="toolSeg">
+      <button data-tool="move" class="on" title="Move (V)">Move</button>
+      <button data-tool="pen" title="Pen (P)">Pen</button>
+      <button data-tool="arrow" title="Arrow (A)">Arrow</button>
+      <button data-tool="eraser" title="Eraser (E)">Eraser</button>
+    </div>
+    <div class="seg swatches" id="colorSeg">
+      <button data-color="#f5ecd7" aria-label="White"></button>
+      <button data-color="#facc15" class="on" aria-label="Yellow"></button>
+      <button data-color="#6b8cff" aria-label="Blue"></button>
+      <button data-color="#ef4444" aria-label="Red"></button>
+      <button data-color="#4ade80" aria-label="Green"></button>
+    </div>
+    <button class="btn" id="clearDraw">Clear drawing</button>
+    <div class="seg" id="selBar" hidden>
+      <span class="sel-name" id="selName"></span>
+      <button data-set="protect">Protect</button>
+      <button data-set="ban">Ban</button>
+      <button data-set="pick">Pick</button>
+      <button data-set="delete" class="del">Delete</button>
+    </div>
+  </div>
+  <div id="boardWrap" class="board-wrap">
+    <svg id="board" viewBox="0 0 1600 900" role="img" aria-label="Game plan board">
+      <defs>
+        <pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse">
+          <path d="M50 0H0V50" fill="none" stroke="rgba(245,236,215,.07)" stroke-width="2"/>
+        </pattern>
+        <radialGradient id="glow" cx="50%" cy="100%" r="80%">
+          <stop offset="0" stop-color="rgba(250,204,21,.08)"/><stop offset="1" stop-color="rgba(0,0,0,0)"/>
+        </radialGradient>
+        <clipPath id="cardClip"><polygon points="-45,-56 75,-56 45,56 -75,56"/></clipPath>
+        <clipPath id="tileClip" clipPathUnits="objectBoundingBox"><polygon points=".25,0 1,0 .75,1 0,1"/></clipPath>
+      </defs>
+      <rect width="1600" height="900" fill="#0c0d10"/>
+      <rect width="1600" height="900" fill="url(#glow)"/>
+      <rect width="1600" height="900" fill="url(#grid)"/>
+      <g id="layer"></g>
+    </svg>
+  </div>
+  <p class="hint" id="status">Saved on this PC.</p>
+</section>
+
+<section class="card">
+  <div class="row between">
+    <h2>Heroes</h2>
+    <input id="search" class="field" type="search" placeholder="Search heroes" aria-label="Search heroes">
+  </div>
+  <div class="row">
+    <div class="seg" id="roleSeg">
+      <button data-role="All" class="on">All</button>
+      <button data-role="Vanguard">Vanguard</button>
+      <button data-role="Duelist">Duelist</button>
+      <button data-role="Strategist">Strategist</button>
+    </div>
+    <div class="seg" id="modeSeg">
+      <button data-mode="protect"><i class="dot protect"></i>Protect</button>
+      <button data-mode="ban" class="on"><i class="dot ban"></i>Ban</button>
+      <button data-mode="pick"><i class="dot pick"></i>Pick</button>
+    </div>
+  </div>
+  <p class="hint">Click a hero to put a card on the board, or drag it to the spot you want. Drop a hero on a card to swap it.</p>
+  <div id="heroGrid" class="hero-grid"></div>
+</section>
+
+<script src="assets/heroes.js?v=2"></script>
+<script src="draft.js?v=2"></script>
+</body>
+</html>

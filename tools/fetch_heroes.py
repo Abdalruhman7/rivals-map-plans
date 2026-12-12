@@ -27,6 +27,7 @@ av = page("Avatars")
 icons = {html.unescape(n): u for n, u in re.findall(r'data-image-name="([^"]*?) DEFAULT Table Icon\.png"[^>]*data-src="([^"]*)"', av)}
 icons.update({html.unescape(n): u for n, u in re.findall(r'data-image-name="Hero Icon ([^"]*?)\.png"[^>]*data-src="([^"]*)"', av)})
 
+GAME_NAME = {"Bruce Banner": "Hulk"}  # the wiki roster uses the civilian name
 out, missing = [], []
 for name, role in roster:
     url = icons.get(name)
@@ -34,12 +35,14 @@ for name, role in roster:
         url = next((u for n, u in icons.items() if n.split(" (")[0] == name or name.startswith(n)), None)
     if not url:
         missing.append(name); continue
+    name = GAME_NAME.get(name, name)
     dest = ROOT / "assets/heroes" / f"{slug(name)}.png"
     if not dest.exists():
         dest.write_bytes(get(html.unescape(url).replace("/scale-to-width-down/150", "/scale-to-width-down/128")))
         time.sleep(0.2)
     out.append({"id": slug(name), "name": name, "role": role, "img": f"assets/heroes/{slug(name)}.png"})
 
+out.sort(key=lambda h: h["name"])
 (ROOT / "assets/heroes.js").write_text("window.HEROES = " + json.dumps(out, indent=1, ensure_ascii=False) + ";\n", encoding="utf-8")
 print(len(out), "heroes;", "missing:", missing)
 assert len(out) >= 40, "roster looks too small"
