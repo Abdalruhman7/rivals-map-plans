@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rivals Map Plans</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside class="left panel">
+  <h1>MAP PLANS</h1>
+  <input id="search" class="field" type="search" placeholder="Search heroes" aria-label="Search heroes">
+  <div class="seg" id="sideSeg">
+    <button data-side="ours" class="on">Our team</button>
+    <button data-side="opp">Opponent</button>
+  </div>
+  <div class="seg" id="roleSeg">
+    <button data-role="All" class="on">All</button>
+    <button data-role="Vanguard">Vanguard</button>
+    <button data-role="Duelist">Duelist</button>
+    <button data-role="Strategist">Strategist</button>
+  </div>
+  <div id="heroGrid" class="hero-grid"></div>
+</aside>
+
+<main class="center">
+  <div class="card maprow">
+    <label>MAP <select id="mapSel" class="field"></select></label>
+    <div id="layerSeg" class="seg"></div>
+    <label class="btn file">Import image<input id="importMap" type="file" accept="image/*" hidden></label>
+  </div>
+  <p class="hint">Drag heroes onto the map, or click one to drop it in the middle. Wheel zooms, right-drag or Space-drag pans. Ctrl+Z / Ctrl+Y, Ctrl+C / Ctrl+V, Delete.</p>
+  <div class="card toolbar">
+    <div class="row seg" id="toolSeg">
+      <button data-tool="select" class="on" title="Select (V)">Select</button>
+      <button data-tool="pen" title="Pen (P)">Pen</button>
+      <button data-tool="highlight" title="Highlight (H)">Highlight</button>
+      <button data-tool="line" title="Line (L)">Line</button>
+      <button data-tool="arrow" title="Arrow (A)">Arrow</button>
+      <button data-tool="zone" title="Zone (Z): click points, double-click to close">Zone</button>
+      <button data-tool="text" title="Text (T)">Text</button>
+      <button data-tool="eraser" title="Eraser (E)">Eraser</button>
+    </div>
+    <div class="row">
+      <label>COLOR <input id="color" type="color" value="#ef4444"></label>
+      <label>LINE STYLE <select id="lineStyle" class="field"><option value="solid">Solid</option><option value="dashed">Dashed</option><option value="dotted">Dotted</option></select></label>
+      <label>BRUSH SIZE <input id="brush" type="range" min="1" max="20" value="5"></label>
+      <label>STEP VIEW <select id="stepView" class="field"></select></label>
+    </div>
+    <div class="row">
+      <button class="btn" id="undo">Undo</button>
+      <button class="btn" id="redo">Redo</button>
+      <button class="btn" id="copy">Copy</button>
+      <button class="btn" id="paste">Paste</button>
+      <button class="btn" id="fit">Fit map</button>
+      <button class="btn" id="zoomOut" aria-label="Zoom out">−</button>
+      <span id="zoomPct" class="zoom">100%</span>
+      <button class="btn" id="zoomIn" aria-label="Zoom in">+</button>
+      <button class="btn danger" id="clear">Clear</button>
+    </div>
+  </div>
+  <div id="stage" class="card stage"><canvas id="cv"></canvas></div>
+</main>
+
+<aside class="right panel">
+  <section class="card">
+    <h2>PLAN</h2>
+    <p class="sub">Plans save on this PC by themselves, one per map.</p>
+    <div class="row">
+      <button class="btn primary" id="exportPng">Export PNG</button>
+      <button class="btn" id="savePlan">Save file</button>
+      <label class="btn file">Load file<input id="loadPlan" type="file" accept=".json" hidden></label>
+    </div>
+  </section>
+  <section class="card" id="selCard">
+    <h2>SELECTION</h2>
+    <p class="sub" id="selHint">Edit the selected item.</p>
+    <div id="selFields">
+      <label class="stack">LABEL <input id="fLabel" class="field" type="text"></label>
+      <label class="stack">SIDE <select id="fSide" class="field"><option value="ours">Our team</option><option value="opp">Opponent</option></select></label>
+      <label class="stack">STEP <select id="fStep" class="field"></select></label>
+      <label class="stack">COLOR <input id="fColor" type="color" class="wide"></label>
+      <label class="stack">OPACITY <input id="fOpacity" type="range" min="0.1" max="1" step="0.05"></label>
+      <label class="stack">ICON / TEXT SIZE
+        <span class="row"><input id="fSize" type="range" min="4" max="40"><input id="fSizeN" class="field num" type="number" min="4" max="40"></span>
+      </label>
+      <button class="btn danger wide" id="delSel">Delete selected</button>
+    </div>
+  </section>
+  <section class="card">
+    <h2>LAYERS</h2>
+    <ul id="layers" class="layers"></ul>
+  </section>
+</aside>
+
+<script src="assets/heroes.js"></script>
+<script src="assets/maps.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
